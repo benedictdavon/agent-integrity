@@ -1,0 +1,36 @@
+name: Validate skill
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python scripts/validate_skill.py
+      - run: python -m unittest discover -s scripts -p 'test_*.py'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Skills CLI discovery
+        shell: bash
+        run: |
+          set -o pipefail
+          npx --yes skills add . --list | tee "$RUNNER_TEMP/skill-list.txt"
+          grep -F 'agent-integrity' "$RUNNER_TEMP/skill-list.txt"
+      - name: Verify local installation in isolated project
+        shell: bash
+        run: |
+          project=$(mktemp -d)
+          cd "$project"
+          npx --yes skills add "$GITHUB_WORKSPACE" --skill agent-integrity -a codex -y
+          test -f .agents/skills/agent-integrity/SKILL.md
+          test -f .agents/skills/agent-integrity/references/research-checks.md
+          test ! -e .agents/skills/agent-integrity/evals
