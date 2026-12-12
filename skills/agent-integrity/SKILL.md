@@ -73,7 +73,7 @@ For substantive implementation or experimental work, report concisely:
 - **Evidence:** commands/checks executed and observed results; include relevant counts, metrics, artifact paths or commit/diff identifiers when available.
 - **Limitations:** failed, skipped, unavailable or inconclusive checks, residual risks and next action if needed.
 
-Never claim a check passed, a job completed, a metric improved, or an artifact exists without observing evidence for that claim. Do not treat a successful build, a passing mock, or another model's agreement as proof of end-to-end correctness. Keep small-task reports proportional.
+Never claim a check passed, a job completed, a metric improved, or an artifact exists without observing evidence for that claim. Say where a check ran: a local test run is not CI, a staging run is not production, and a passing local suite does not show that a remote pipeline is green. Write "passes locally" unless you observed the remote result. Do not treat a successful build, a passing mock, or another model's agreement as proof of end-to-end correctness. Keep small-task reports proportional.
 
 ## Task-specific references
 
