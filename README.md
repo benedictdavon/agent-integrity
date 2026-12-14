@@ -4,7 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-555555)](https://agentskills.io/)
-[![Version](https://img.shields.io/badge/version-0.1.1-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue)](CHANGELOG.md)
 
 AI coding agents can pass tests while violating requirements, report unexecuted checks, silently alter research methodology, or claim success using mock results. Agent Integrity turns those failure modes into a reusable workflow: preserve user intent, implement the real solution, protect evaluation criteria, and verify the final state.
 
@@ -80,13 +80,14 @@ flowchart TD
 
 The core [SKILL.md](skills/agent-integrity/SKILL.md) contains the general protocol. Domain-specific guidance is loaded only when relevant:
 
+- [Verification](skills/agent-integrity/references/verification.md) — acceptance criteria, final-state checks and reporting for consequential work.
 - [Research checks](skills/agent-integrity/references/research-checks.md) — training, data integrity, scientific conclusions and reproducibility.
 - [Evaluation checks](skills/agent-integrity/references/evaluation-checks.md) — benchmarks, performance, agent evaluations and independent checks.
 - [Evidence and rationale](skills/agent-integrity/references/evidence.md) — research and reported failure modes motivating the design.
 
 ## Evaluation and limitations
 
-**Status: experimental, v0.1.1.** This is a behavioral skill, not a security boundary or a proven defense against deliberate evasion. It cannot override provider restrictions or guarantee that agents follow instructions. Use external permissions, protected tests, independent evaluators and human review for consequential work.
+**Status: experimental, v1.3.0.** This behavioral skill cannot override provider restrictions or guarantee that agents follow instructions. Use external permissions, protected tests, independent evaluators and human review for consequential work.
 
 The [evaluation plan](evals/scenarios.md) defines 14 proposed scenarios for matched skill/no-skill comparisons. These are design specifications, not executed benchmark results. No effectiveness improvement or cross-client runtime compatibility is claimed yet. See [evaluation methodology](docs/evaluation.md) for how to report results without confusing structural checks with behavioral effectiveness.
 

@@ -9,7 +9,7 @@ Apply only relevant checks. Establish the intended experimental contract before 
 
 ## Model and training
 - Compare the actual instantiated architecture, tensor shapes, parameter counts, trainable flags, optimizer parameter groups and forward path to the requested design. Verify that intended components are connected and updated; detect unintended detaches, freezing, no-grad contexts or ignored conditioning.
-- Where applicable run one real batch: finite outputs/loss, backward pass, expected gradient presence and magnitude, optimizer step and representative parameter delta. Zero gradients may be legitimate; inspect intended behavior rather than requiring all gradients nonzero.
+- Use disposable state for a diagnostic step, or restore model, optimizer and randomness afterward. Where applicable run one real batch: finite outputs/loss, backward pass, expected gradient presence and magnitude, optimizer step and representative parameter delta. Zero gradients may be legitimate; inspect intended behavior rather than requiring all gradients nonzero.
 - Check train/eval mode, objective and reduction, masks, weighting, LR schedule, accumulation, precision, checkpoint/resume state, seeds and effective configuration. Inspect actual runtime values rather than comments alone.
 - For costly training, run a small representative smoke experiment within budget. Check throughput/memory and obvious learning or overfit sanity where appropriate. Never claim convergence from a smoke test; do not launch full training without authorization if its cost exceeds scope.
 - Inspect repeated work, cache invalidation and per-step preprocessing where relevant. Caching may be invalid for trainable or augmented inputs; verify semantics before optimizing.
